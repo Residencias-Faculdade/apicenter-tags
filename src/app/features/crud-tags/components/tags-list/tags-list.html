@@ -8,6 +8,9 @@
     <option value="frontend">Frontend</option>
     <option value="backend">Backend</option>
     <option value="database">Database</option>
+    <option value="infra">Infraestrutura</option>
+    <option value="mensageria">Mensageria</option>
+    <option value="observabilidade">Observabilidade</option>
   </select>
 </div>
 
@@ -29,13 +32,7 @@
       <td>{{tag.name}}</td>
       <td>{{tag.description}}</td>
       <td>
-        @if (tag.type === 'backend') {
-        <span class="tipo backend">{{tag.type}}</span>
-        }@else if (tag.type === 'database') {
-        <span class="tipo banco">{{tag.type}}</span>
-        }@else {
-        <span class="tipo frontend">{{tag.type}}</span>
-        }
+        <span [class]="'tipo ' + tag.type">{{tag.type}}</span>
       </td>
       <td>
         <button class="selecionar" (click)="onSelecionar(tag.id)">Selecionar</button>

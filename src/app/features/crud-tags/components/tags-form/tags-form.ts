@@ -60,7 +60,7 @@ export class TagsForm {
       if (typeof draft.description === 'string') {
         this.tagFormulario.description = draft.description;
       }
-      const tipos: TipoTag[] = ['frontend', 'backend', 'database'];
+      const tipos: TipoTag[] = ['frontend', 'backend', 'database', 'infra', 'mensageria', 'observabilidade'];
       if (draft.type && tipos.includes(draft.type)) {
         this.tagFormulario.type = draft.type;
       }

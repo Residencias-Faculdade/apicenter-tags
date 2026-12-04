@@ -1,4 +1,4 @@
-export type TipoTag = 'frontend' | 'backend' | 'database';
+export type TipoTag = 'frontend' | 'backend' | 'database' | 'infra' | 'mensageria' | 'observabilidade';
 
 export type Tag = {
   id: string;

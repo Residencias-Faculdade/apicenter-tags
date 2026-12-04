@@ -119,8 +119,21 @@ td:first-child {
     background-color: #2ECC71;
 }
 
-.banco {
+.banco,
+.database {
     background-color: #E67E22;
+}
+
+.infra {
+    background-color: #7F8C8D;
+}
+
+.mensageria {
+    background-color: #9B59B6;
+}
+
+.observabilidade {
+    background-color: #16A085;
 }
 
 /* =========================================

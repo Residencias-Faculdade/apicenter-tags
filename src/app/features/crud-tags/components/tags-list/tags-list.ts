@@ -4,7 +4,7 @@ import { Tag, TipoTag } from '../../Types';
 type TipoFiltro = 'todas' | TipoTag;
 
 const TAG_FILTER_KEY = 'apicenter:draft:tags-filter';
-const TIPOS_FILTRO: TipoFiltro[] = ['todas', 'frontend', 'backend', 'database'];
+const TIPOS_FILTRO: TipoFiltro[] = ['todas', 'frontend', 'backend', 'database', 'infra', 'mensageria', 'observabilidade'];
 
 function lerFiltroSalvo(): TipoFiltro {
   try {

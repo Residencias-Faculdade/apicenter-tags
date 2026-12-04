@@ -7,14 +7,17 @@
   }
 
   <label for="Nome">Nome</label>
-  <input type="text" id="Nome" name="Nome" placeholder="Nome da Tag" required [(ngModel)]="tagFormulario.name">
+  <input type="text" id="Nome" name="Nome" placeholder="Nome da Tag" required
+    [ngModel]="tagFormulario.name" (ngModelChange)="tagFormulario.name = $event; salvarRascunho()">
 
   <label for="Descricao">Descrição</label>
   <textarea id="Descricao" name="Descricao" placeholder="Descrição da Tag"
-    [(ngModel)]="tagFormulario.description"></textarea>
+    [ngModel]="tagFormulario.description"
+    (ngModelChange)="tagFormulario.description = $event; salvarRascunho()"></textarea>
 
   <label for="Tipo">Tipo</label>
-  <select id="Tipo" name="Tipo" [(ngModel)]="tagFormulario.type">
+  <select id="Tipo" name="Tipo" [ngModel]="tagFormulario.type"
+    (ngModelChange)="tagFormulario.type = $event; salvarRascunho()">
     <option value="frontend">Frontend</option>
     <option value="backend">Backend</option>
     <option value="database">Database</option>

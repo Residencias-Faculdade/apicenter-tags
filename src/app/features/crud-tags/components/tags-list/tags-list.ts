@@ -3,6 +3,18 @@ import { Tag, TipoTag } from '../../Types';
 
 type TipoFiltro = 'todas' | TipoTag;
 
+const TAG_FILTER_KEY = 'apicenter:draft:tags-filter';
+const TIPOS_FILTRO: TipoFiltro[] = ['todas', 'frontend', 'backend', 'database'];
+
+function lerFiltroSalvo(): TipoFiltro {
+  try {
+    const salvo = localStorage.getItem(TAG_FILTER_KEY) as TipoFiltro | null;
+    return salvo && TIPOS_FILTRO.includes(salvo) ? salvo : 'todas';
+  } catch {
+    return 'todas';
+  }
+}
+
 @Component({
   selector: 'app-tags-list',
   imports: [],
@@ -16,7 +28,7 @@ export class TagsList {
   exclusaoSolicitada = output<string>();
   selecaoSolicitada = output<string>();
 
-  filtroTipo = signal<TipoFiltro>('todas');
+  filtroTipo = signal<TipoFiltro>(lerFiltroSalvo());
 
   tagsFiltradas = computed(() => {
     const filtro = this.filtroTipo();
@@ -31,6 +43,11 @@ export class TagsList {
 
   onFiltroAlterado(tipo: TipoFiltro): void {
     this.filtroTipo.set(tipo);
+    try {
+      localStorage.setItem(TAG_FILTER_KEY, tipo);
+    } catch {
+      void 0;
+    }
   }
 
   onAdicionar(): void {

@@ -43,3 +43,40 @@
 .erro button:hover {
   background-color: rgba(132, 32, 41, 0.08);
 }
+
+.comunicacao {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 85%;
+  max-width: 800px;
+  margin: 0 auto 10px;
+  padding: 10px 14px;
+  color: #0b3d91;
+  background-color: #eaf2ff;
+  border: 1px solid #b6d4fe;
+  border-radius: 6px;
+  font: 14px Arial, Helvetica, sans-serif;
+}
+
+.comunicacao small {
+  color: #3b5b8c;
+}
+
+.comunicacao.retorno {
+  color: #0f5132;
+  background-color: #d1e7dd;
+  border-color: #a3cfbb;
+}
+
+.comunicacao button {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}

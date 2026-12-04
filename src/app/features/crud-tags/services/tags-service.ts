@@ -7,8 +7,9 @@ import { Tag } from '../Types';
   providedIn: 'root',
 })
 export class TagsService {
-  private readonly url = 'http://localhost:1080/tags';
-  private readonly MINIMO_CARACTERES = 1;
+  // 1083 evita conflito com o json-server de projetos (1080) na stack da shell
+  private readonly url = 'http://localhost:1083/tags';
+  private readonly MINIMO_CARACTERES = 2;
 
   constructor(private httpClient: HttpClient) {}
 
@@ -22,7 +23,7 @@ export class TagsService {
       return throwError(() => new Error(erroValidacao));
     }
 
-    return this.httpClient.post<Tag>(this.url, { ...novaTag, id: crypto.randomUUID() });
+    return this.httpClient.post<Tag>(this.url, novaTag);
   }
 
   editarTag(tagEditada: Tag): Observable<Tag> {
@@ -39,7 +40,7 @@ export class TagsService {
   }
 
   private validarNome(nomeTag: string): string | null {
-    if (nomeTag.trim().length <= this.MINIMO_CARACTERES) {
+    if (nomeTag.trim().length < this.MINIMO_CARACTERES) {
       return 'Nome inválido: informe ao menos 2 caracteres.';
     }
     return null;

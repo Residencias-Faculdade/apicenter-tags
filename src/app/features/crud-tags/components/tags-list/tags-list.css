@@ -186,9 +186,42 @@ td:first-child {
 
 th.acoes,
 td:last-child {
-    width: 190px;
+    width: 260px;
 
     text-align: center;
+}
+
+
+/* =========================================
+   BOTÃO SELECIONAR (comunicação com a shell/gateway)
+========================================= */
+
+.selecionar {
+    background-color: #0d6efd;
+
+    color: #ffffff;
+
+    border: none;
+
+    padding: 8px 12px;
+
+    border-radius: 4px;
+
+    font-weight: bold;
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    margin-right: 8px;
+
+    transition: 0.2s;
+}
+
+.selecionar:hover {
+    background-color: #0b5ed7;
+
+    transform: translateY(-1px);
 }
 
 
@@ -326,12 +359,13 @@ td:last-child {
 
     th.acoes,
     td:last-child {
-        width: 175px;
+        width: 250px;
     }
 
+    .selecionar,
     .editar,
     .excluir {
-        padding: 7px 10px;
+        padding: 7px 8px;
 
         font-size: 12px;
     }
@@ -384,12 +418,13 @@ td:last-child {
 
     th.acoes,
     td:last-child {
-        width: 150px;
+        width: 225px;
     }
 
+    .selecionar,
     .editar,
     .excluir {
-        padding: 6px 8px;
+        padding: 6px 7px;
 
         font-size: 11px;
     }
@@ -433,9 +468,10 @@ td:last-child {
 
     th.acoes,
     td:last-child {
-        width: 135px;
+        width: 210px;
     }
 
+    .selecionar,
     .editar,
     .excluir {
         padding: 5px 6px;

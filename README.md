@@ -57,3 +57,23 @@ Angular CLI does not come with an end-to-end testing framework by default. You c
 ## Additional Resources
 
 For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Web Component no shell (atividadengx)
+
+O projeto publica `<mfe-crud-tags>` via `@angular/elements`, com `ViewEncapsulation.ShadowDom`.
+
+- Build de producao: `npm run build` gera `dist/mfe-tags/browser/main.js` com nome estavel (`scripts/postbuild.mjs`).
+- Container: `Dockerfile` (Node 22 -> Nginx) + `nginx.conf` com CORS e `main.js` sem cache.
+- API: `json-server` em `http://localhost:1083/tags` (porta 1083 para nao conflitar com projetos).
+- Registro na shell: `microfrontends.json` -> `{ "tag": "mfe-crud-tags", "url": "/mfe/tags/main.js" }`.
+
+## Identificação e vínculo das tags
+
+- Novos registros recebem **ID numérico sequencial** com 3 dígitos (`001`, `002`, ...),
+  calculado a partir do maior ID existente. O formulário não usa mais UUID.
+- O botão **Selecionar** publica a tag em `window` (`apicenter:tag-selected`) e em
+  `localStorage` (`apicenter:selectedTag`), consumida pelos MFEs **API Gateway** e **Members**.
+- O Tags CRUD escuta `apicenter:gateway-tag-applied` e `apicenter:member-tag-applied`
+  para exibir a confirmação do vínculo.
+- `db.json` começa sem tags de exemplo: as tags são criadas pelo usuário e vinculadas
+  aos gateways/membros existentes.

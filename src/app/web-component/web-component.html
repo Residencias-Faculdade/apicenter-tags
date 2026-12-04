@@ -9,10 +9,27 @@
 </div>
 }
 
+@if (tagSelecionada(); as selecionada) {
+<div class="comunicacao" role="status">
+  <span>
+    <strong>Tag em destaque:</strong> {{ selecionada.name }} ({{ selecionada.type }})
+  </span>
+  <small>Compartilhada com o micro frontend API Gateway.</small>
+</div>
+}
+
+@if (mensagemGateway(); as mensagem) {
+<div class="comunicacao retorno" role="status">
+  <span>{{ mensagem }}</span>
+  <button type="button" (click)="mensagemGateway.set(null)">Fechar</button>
+</div>
+}
+
 @if (pagina() === 'LIST') {
 <app-tags-list (edicaoSolicitada)="onEdicaoSolicitada($event)"
   (criacaoSolicitada)="onCriacaoSolicitada()" [tags]="tags()"
-  (exclusaoSolicitada)="onExclusaoSolicitada($event)">
+  (exclusaoSolicitada)="onExclusaoSolicitada($event)"
+  (selecaoSolicitada)="onSelecaoSolicitada($event)">
 </app-tags-list>
 } @else {
 <app-tags-form [tagParaEdicao]="tagEmEdicao" [exibicao]="exibicao"

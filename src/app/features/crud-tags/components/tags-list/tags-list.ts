@@ -14,6 +14,7 @@ export class TagsList {
   criacaoSolicitada = output();
   edicaoSolicitada = output<string>();
   exclusaoSolicitada = output<string>();
+  selecaoSolicitada = output<string>();
 
   filtroTipo = signal<TipoFiltro>('todas');
 
@@ -42,5 +43,9 @@ export class TagsList {
 
   onExcluir(idTag: string): void {
     this.exclusaoSolicitada.emit(idTag);
+  }
+
+  onSelecionar(idTag: string): void {
+    this.selecaoSolicitada.emit(idTag);
   }
 }
